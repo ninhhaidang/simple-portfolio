@@ -52,7 +52,7 @@ export function buildGraph(calendar: ContributionCalendar) {
   const fromYear = cells[0]?.date.slice(0, 4) ?? "";
   const toYear = cells.at(-1)?.date.slice(0, 4) ?? "";
   const years =
-    fromYear === toYear ? fromYear : `${fromYear}–${toYear.slice(2)}`;
+    fromYear === toYear ? fromYear : `${fromYear}–${toYear}`;
 
   return {
     cells,

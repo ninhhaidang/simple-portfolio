@@ -52,7 +52,7 @@ describe("buildGraph", () => {
   });
 
   it("formats a year range across New Year", () => {
-    expect(buildGraph(calendar("2025-12-24", 20)).years).toBe("2025–26");
+    expect(buildGraph(calendar("2025-12-24", 20)).years).toBe("2025–2026");
     expect(buildGraph(calendar("2026-03-01", 20)).years).toBe("2026");
   });
 });
