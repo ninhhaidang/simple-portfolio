@@ -37,34 +37,12 @@ export const profile: Profile = {
   location: { vi: "Hà Nội, Việt Nam", en: "Hanoi, Vietnam" },
   email: "ninhhaidangg@gmail.com",
   description: {
-    vi: "Kỹ sư viễn thám xây dựng hệ thống giám sát mất rừng từ ảnh vệ tinh quang học và radar (Sentinel-1, Sentinel-2, NISAR).",
-    en: "Remote sensing engineer building forest-loss monitoring systems from optical and radar satellite imagery (Sentinel-1, Sentinel-2, NISAR).",
+    vi: "Kỹ sư viễn thám làm việc với ảnh vệ tinh quang học và radar, từ xử lý ảnh gốc đến bản đồ và số liệu đã đánh giá độ chính xác.",
+    en: "Remote sensing engineer working with optical and radar satellite imagery, from raw-image processing to maps and figures with assessed accuracy.",
   },
   bio: {
-    vi: (
-      <>
-        Tôi biến ảnh vệ tinh quang học (Sentinel&#8209;2) và radar
-        (Sentinel&#8209;1, NISAR) thành{" "}
-        <strong>bản đồ lớp phủ, bản đồ biến động và cảnh báo</strong> cho giám
-        sát rừng, xói lở bờ biển và lớp phủ đất. Với ảnh SAR, tôi dùng ESA SNAP
-        cho chuỗi tiền xử lý từ hiệu chỉnh bức xạ, nắn chỉnh địa hình đến lọc
-        nhiễu đốm, rồi dùng ảnh đã xử lý để phát hiện biến động và phân loại lớp
-        phủ. Tôi đánh giá độ chính xác bằng mẫu tham chiếu và kiểm định chéo
-        theo khối không gian, và luôn ghi rõ kết quả còn hạn chế ở đâu.
-      </>
-    ),
-    en: (
-      <>
-        I turn optical (Sentinel&#8209;2) and radar (Sentinel&#8209;1, NISAR)
-        imagery into <strong>land-cover maps, change maps and alerts</strong> for
-        forest monitoring, coastal erosion and land cover. For SAR, I run the
-        preprocessing chain in ESA SNAP, from radiometric calibration and terrain
-        correction to speckle filtering, then use the result for change detection
-        and land-cover classification. I assess accuracy against reference
-        samples with spatial cross-validation, and I state where results fall
-        short.
-      </>
-    ),
+    vi: "Tôi làm viễn thám với ảnh quang học và radar cho mọi loại bài toán, từ xử lý ảnh gốc đến bản đồ và số liệu đã đánh giá độ chính xác.",
+    en: "I do remote sensing with optical and radar imagery for any kind of problem, from raw-image processing to maps and figures with assessed accuracy.",
   },
   githubUsername: "ninhhaidang",
   socials: [
