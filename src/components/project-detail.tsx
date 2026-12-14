@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { projects, type Project } from "@/data/projects";
-import type { Locale } from "@/i18n";
+import { dict, type Locale } from "@/i18n";
 import { noBreakHyphen } from "@/lib/utils";
 
 export function getProject(slug: string) {
@@ -22,7 +22,7 @@ export async function ProjectDetail({ project, lang }: { project: Project; lang:
       <p className="mt-3 max-w-prose text-lg text-muted-foreground">{noBreakHyphen(project.summary[lang])}</p>
 
       <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
-        <span className="text-muted-foreground">{project.year}</span>
+        <span className="text-muted-foreground">{project.internal && `${dict[lang].internal} · `}{project.year}</span>
         <ul className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
           {project.tech.map((t) => (
             <li key={t}>

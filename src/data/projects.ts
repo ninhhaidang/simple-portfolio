@@ -11,6 +11,8 @@ export type Project = {
   summary: Localized;
   /** Free text, e.g. "2025" or "2024–2025". */
   year: string;
+  /** Work done inside a company, with no public code or demo; shown as a quiet label beside the year. */
+  internal?: true;
   tech: string[];
   /** Remove for projects with nothing public to link to. */
   links?: { label: string; href: string }[];
@@ -25,6 +27,7 @@ export const projects: Project[] = [
       en: "A 15-day forest-loss detection system from Sentinel-2 imagery for 7 provinces, raising alert precision from 75% to 97%.",
     },
     year: "2025–2026",
+    internal: true,
     tech: ["Google Earth Engine", "JavaScript", "Sentinel-2", "openEO"],
   },
   {
@@ -35,6 +38,7 @@ export const projects: Project[] = [
       en: "Sentinel-1 radar forest-loss alerts for Ba To, Quang Ngai, from a year of 117 scenes preprocessed in ESA SNAP.",
     },
     year: "2026",
+    internal: true,
     tech: ["Sentinel-1", "ESA SNAP", "Python", "numpy", "xarray", "pytest"],
   },
   {
@@ -74,12 +78,13 @@ export const projects: Project[] = [
   },
   {
     slug: "camau-shoreline",
-    name: "Cà Mau Shoreline",
+    name: "Cà Mau Land & Shoreline",
     summary: {
-      vi: "Pipeline chiết tách đường bờ biển Cà Mau hằng năm 2019–2025 từ Sentinel-2 và tính tốc độ xói lở, bồi tụ.",
-      en: "A pipeline that extracts Ca Mau's yearly shoreline from Sentinel-2 for 2019–2025 and measures erosion and accretion rates.",
+      vi: "Phân tích biến động sử dụng đất Cà Mau 2014–2023 và xói lở bờ biển 2019–2025 từ ảnh vệ tinh, chỉ ra các vùng cần ưu tiên can thiệp.",
+      en: "An analysis of Ca Mau's land-use change over 2014–2023 and coastal erosion over 2019–2025 from satellite imagery, pointing to the areas most in need of intervention.",
     },
     year: "2026",
-    tech: ["Python", "Sentinel-2", "Google Earth Engine", "GDAL", "geopandas"],
+    internal: true,
+    tech: ["Python", "Sentinel-2", "RLCMS", "Google Earth Engine", "GDAL", "geopandas"],
   },
 ];

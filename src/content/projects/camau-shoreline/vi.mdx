@@ -1,19 +1,35 @@
-Bờ biển Cà Mau là vùng đồng bằng thấp, nhiều rừng ngập mặn, nơi xói lở và bồi tụ diễn ra song song. Dự án này, thực hiện tại GFD, xây dựng một pipeline Python tự động chiết tách đường bờ biển Cà Mau hằng năm từ ảnh Sentinel-2 giai đoạn 2019–2025 và đo tốc độ bờ tiến ra hoặc lùi vào tại từng vị trí dọc bờ. Khó khăn riêng của Cà Mau là ao nuôi và kênh rạch dày đặc: nếu chỉ phân ngưỡng nước thì đường bờ sẽ bám theo cả mặt nước nội đồng.
+Cà Mau là vùng đất thấp ven biển, nơi ruộng lúa, ao tôm và rừng ngập mặn liên tục thay chỗ cho nhau, còn bờ biển vừa bị xói vừa được bồi. Dự án này, thực hiện tại GFD theo hợp đồng với Dohwa, dùng ảnh vệ tinh để trả lời hai câu hỏi trên 757.489 ha đất liền và ven biển của tỉnh: đất đã chuyển đổi ra sao trong 10 năm 2014–2023, và bờ biển đã lùi hay tiến bao nhiêu mỗi năm trong giai đoạn 2019–2025.
 
 ## Cách làm
 
+### Sử dụng đất 2014–2023
+
+- **Dữ liệu:** bản đồ lớp phủ hằng năm RLCMS của SERVIR Đông Nam Á, độ phân giải 30 m, xây dựng từ ảnh Landsat 5, 7, 8 và 9. Giữ 17 lớp, bỏ 2 lớp không có ở Cà Mau là tuyết và cọ.
+- **Tần suất:** chồng 10 năm thành một raster nhiều band, đếm số năm mỗi pixel thuộc từng lớp (0 đến 10) để thấy vùng nào canh tác ổn định, vùng nào hay thay đổi.
+- **Chuyển đổi chủ đạo:** so lớp chiếm ưu thế của mỗi pixel trong 5 năm đầu (2014–2018) với 5 năm sau (2019–2023). Một lớp được coi là ưu thế khi xuất hiện ít nhất 3 trong 5 năm, để các thay đổi chỉ xuất hiện một năm không bị tính là chuyển đổi.
+
+### Đường bờ biển 2019–2025
+
 - **Dữ liệu:** trên Google Earth Engine, tạo ảnh median composite không mây cho mỗi năm từ Sentinel-2, che mây bằng s2cloudless, xuất 4 band ở độ phân giải 10 m.
 - **Chiết tách đường bờ:** tính chỉ số **MNDWI** từ band Green và SWIR1, tách nước bằng **ngưỡng Otsu** tự động.
-- **Tách nước biển khỏi ao, kênh:** dùng phép mở hình thái học (bán kính 300 m) để cắt các kênh hẹp, rồi gán nhãn thành phần liên thông và chỉ giữ khối nước lớn nhất chạm biên ảnh, tức là biển. Đường bờ được vẽ bằng marching squares, bỏ các đoạn ngắn hơn 5 km. Cách làm đơn giản hóa từ CoastSat (Vos et al. 2019).
-- **Tuyến cắt ngang bờ:** lấy đường bờ năm 2019 làm baseline, đặt tuyến cắt vuông góc với bờ **cách nhau 500 m**, mỗi tuyến dài 1.000 m.
+- **Tách nước biển khỏi ao, kênh:** khó khăn riêng của Cà Mau là ao nuôi và kênh rạch dày đặc, nên nếu chỉ phân ngưỡng nước thì đường bờ sẽ bám theo cả mặt nước nội đồng. Phép mở hình thái học (bán kính 300 m) cắt các kênh hẹp, rồi gán nhãn thành phần liên thông và chỉ giữ khối nước lớn nhất chạm biên ảnh, tức là biển. Đường bờ được vẽ bằng marching squares, bỏ các đoạn ngắn hơn 5 km. Cách làm đơn giản hóa từ CoastSat (Vos et al. 2019).
+- **Tuyến cắt ngang bờ:** lấy đường bờ năm 2019 làm baseline, đặt **722 tuyến cắt** vuông góc với bờ, cách nhau 500 m, mỗi tuyến dài 1.000 m (500 m về phía đất, 500 m về phía biển).
 - **Tốc độ biến động:** với mỗi tuyến, đo khoảng cách từ gốc tuyến đến đường bờ từng năm, rồi hồi quy tuyến tính để ra tốc độ (m/năm). Tuyến được xếp loại xói lở khi bờ lùi quá 1 m/năm, bồi tụ khi bờ tiến quá 1 m/năm, còn lại là ổn định.
+
+## Kết quả
+
+Số liệu chi tiết nằm trong báo cáo bàn giao nên không công bố ở đây. Ở mức tổng quát:
+
+- **Sử dụng đất:** định lượng được quy mô và thời điểm của việc chuyển từ trồng lúa sang nuôi thủy sản và đất ngập nước, cùng sự suy giảm rừng ngập mặn, theo từng năm và từng ô 30 m. Bản đồ tần suất tách được vùng canh tác ổn định khỏi vùng thường xuyên thay đổi.
+- **Đường bờ biển:** đo được tốc độ xói lở hay bồi tụ cho từng đoạn bờ 500 m. Phần lớn đường bờ đang xói lở, có đoạn lùi hàng trăm mét chỉ trong vài năm, còn bồi tụ chỉ tập trung ở một số mũi đất và cửa sông.
+- **Ứng dụng:** báo cáo dùng các kết quả này để chỉ ra những vùng cần ưu tiên can thiệp, làm cơ sở đề xuất giải pháp bảo vệ bờ biển và phục hồi rừng ngập mặn.
 
 ## Sản phẩm
 
-- Đường bờ biển từng năm 2019–2025 dạng GeoJSON.
-- Tuyến cắt, khoảng cách theo năm, tốc độ xói lở / bồi tụ kèm R² cho từng tuyến (CSV, GeoJSON xem được trong QGIS).
-- Bản đồ chồng đường bờ các năm, bản đồ tốc độ xói lở / bồi tụ và biểu đồ chuỗi thời gian cho từng tuyến.
+- Bản đồ tần suất từng lớp, bản đồ chuyển đổi chủ đạo và chuỗi số liệu diện tích 10 năm (GeoTIFF, CSV).
+- Đường bờ từng năm, tuyến cắt và tốc độ xói lở / bồi tụ kèm R² cho từng tuyến (GeoJSON xem được trong QGIS, CSV).
+- Bản đồ chồng đường bờ các năm, bản đồ xói lở / bồi tụ, biểu đồ chuỗi thời gian cho từng tuyến, cùng báo cáo HTML tương tác và báo cáo kỹ thuật PDF.
 
 ## Hạn chế
 
-Pipeline chưa hiệu chỉnh thủy triều; với biên độ triều khoảng 2–3 m ở Cà Mau, vị trí đường bờ có thể lệch ước tính 10–20 m theo phương ngang. Đường bờ chiết tách được cũng chưa được đối chiếu với số liệu đo đạc thực địa.
+Pipeline đường bờ chưa hiệu chỉnh thủy triều; với biên độ triều khoảng 2–3 m ở Cà Mau, vị trí đường bờ có thể lệch ước tính 10–20 m theo phương ngang. Hiệu chỉnh bằng mô hình triều FES2022 có thể giảm sai số này xuống khoảng 2–5 m. Đường bờ chiết tách được cũng chưa được đối chiếu với số liệu đo đạc thực địa. Số liệu sử dụng đất lấy từ RLCMS nên mang theo sai số phân loại của sản phẩm này.

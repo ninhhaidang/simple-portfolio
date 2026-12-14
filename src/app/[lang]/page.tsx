@@ -131,7 +131,7 @@ export default async function Home() {
                 >
                   <div className="flex items-baseline justify-between gap-3">
                     <h3 className="font-semibold">{p.name}</h3>
-                    <span className="shrink-0 text-xs text-muted-foreground">{p.year}</span>
+                    <span className="shrink-0 text-xs text-muted-foreground">{p.internal && `${t.internal} · `}{p.year}</span>
                   </div>
                   <p className="mt-2 text-sm leading-6 text-muted-foreground">{noBreakHyphen(p.summary[lang])}</p>
                   <ul className="mt-auto flex flex-wrap gap-x-3 gap-y-1 pt-4 text-xs text-muted-foreground">

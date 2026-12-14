@@ -26,6 +26,7 @@ export const dict = {
     pronouns: "Danh xưng",
     techStack: "Công nghệ",
     projects: "Dự án",
+    internal: "Nội bộ",
     contributions: "đóng góp",
     contributionTitle: (count: number, date: string) =>
       `${count} đóng góp ngày ${date.split("-").reverse().join("/")}`,
@@ -44,6 +45,7 @@ export const dict = {
     pronouns: "Pronouns",
     techStack: "Tech stack",
     projects: "Projects",
+    internal: "Internal",
     contributions: "contributions",
     contributionTitle: (count: number, date: string) =>
       `${count} contribution${count === 1 ? "" : "s"} on ${date}`,

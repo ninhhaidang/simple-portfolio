@@ -1,19 +1,35 @@
-Ca Mau's coast is low-lying delta land fringed with mangroves, where erosion and accretion happen side by side. This project, built at GFD, is a Python pipeline that extracts Ca Mau's shoreline every year from Sentinel-2 imagery for 2019–2025 and measures how fast the coast advances or retreats at each point along it. The hard part in Ca Mau is the dense network of aquaculture ponds and canals: a plain water threshold would trace the inland water too.
+Ca Mau is low-lying coastal land where rice paddies, shrimp ponds and mangroves keep trading places, and the coast erodes in some stretches while it builds up in others. This project, built at GFD under a contract with Dohwa, uses satellite imagery to answer two questions across the province's 757,489 ha of land and coast: how land use shifted over the 10 years from 2014 to 2023, and how far the shoreline retreated or advanced each year from 2019 to 2025.
 
 ## Approach
 
+### Land use, 2014–2023
+
+- **Data:** the yearly RLCMS land-cover maps from SERVIR Southeast Asia, at 30 m resolution, built from Landsat 5, 7, 8 and 9. Kept 17 classes, dropping the 2 that do not occur in Ca Mau, snow and palm.
+- **Frequency:** stack the 10 years into one multi-band raster and count how many years each pixel belongs to each class (0 to 10), to show which areas are farmed steadily and which keep changing.
+- **Dominant transitions:** compare each pixel's dominant class over the first 5 years (2014–2018) with the last 5 (2019–2023). A class counts as dominant when it appears in at least 3 of the 5 years, so a change seen in only one year is not counted as a transition.
+
+### Shoreline, 2019–2025
+
 - **Data:** on Google Earth Engine, build a cloud-free median composite for each year from Sentinel-2 with s2cloudless cloud masking, exported as 4 bands at 10 m.
 - **Shoreline extraction:** compute **MNDWI** from the Green and SWIR1 bands and separate water with an automatic **Otsu threshold**.
-- **Separating the sea from ponds and canals:** a morphological opening (300 m radius) cuts narrow canals, then connected-component labelling keeps only the largest water body touching the image edge, which is the sea. The shoreline is traced with marching squares, dropping segments shorter than 5 km. The method simplifies the CoastSat toolkit (Vos et al. 2019).
-- **Shore-normal transects:** using the 2019 shoreline as the baseline, place transects perpendicular to the coast **every 500 m**, each 1,000 m long.
+- **Separating the sea from ponds and canals:** the hard part in Ca Mau is the dense network of aquaculture ponds and canals, where a plain water threshold would trace the inland water too. A morphological opening (300 m radius) cuts narrow canals, then connected-component labelling keeps only the largest water body touching the image edge, which is the sea. The shoreline is traced with marching squares, dropping segments shorter than 5 km. The method simplifies the CoastSat toolkit (Vos et al. 2019).
+- **Shore-normal transects:** using the 2019 shoreline as the baseline, place **722 transects** perpendicular to the coast, 500 m apart, each 1,000 m long (500 m landward, 500 m seaward).
 - **Rate of change:** for each transect, measure the distance from its origin to each year's shoreline, then fit a linear regression to get a rate in m/year. A transect is classed as eroding when the shore retreats more than 1 m/year, accreting when it advances more than 1 m/year, and stable otherwise.
+
+## Results
+
+The detailed figures are part of the delivered report and are not published here. In broad terms:
+
+- **Land use:** the analysis measures the scale and timing of the shift from rice to aquaculture and wetland, and the decline of mangroves, year by year and down to each 30 m cell. The frequency maps separate steadily farmed land from land that keeps changing.
+- **Shoreline:** it gives an erosion or accretion rate for every 500 m stretch of coast. Most of the shoreline is eroding, with some stretches retreating hundreds of metres in just a few years, while accretion is confined to a few headlands and river mouths.
+- **Use:** the report uses these results to point out the areas most in need of intervention, as the basis for proposing coastal protection and mangrove restoration.
 
 ## Outputs
 
-- The shoreline for each year from 2019 to 2025 as GeoJSON.
-- Transects, distances by year, and the erosion or accretion rate with R² for each transect (CSV, plus GeoJSON for QGIS).
-- An overlay map of all years' shorelines, an erosion and accretion rate map, and a time-series chart for each transect.
+- Per-class frequency maps, a dominant-transition map and 10 years of area statistics (GeoTIFF, CSV).
+- The shoreline for each year, the transects, and the erosion or accretion rate with R² for each transect (GeoJSON for QGIS, CSV).
+- An overlay map of all years' shorelines, an erosion and accretion map, a time-series chart for each transect, an interactive HTML report and a PDF technical report.
 
 ## Limitations
 
-The pipeline does not correct for tides; with a tidal range of about 2–3 m in Ca Mau, the shoreline position can shift by an estimated 10–20 m horizontally. The extracted shorelines have not yet been checked against field survey data.
+The shoreline pipeline does not correct for tides; with a tidal range of about 2–3 m in Ca Mau, the shoreline position can shift by an estimated 10–20 m horizontally. Correcting with the FES2022 tide model could bring that down to about 2–5 m. The extracted shorelines have not yet been checked against field survey data. The land-use figures come from RLCMS, so they carry that product's classification errors.
