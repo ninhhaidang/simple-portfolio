@@ -97,7 +97,7 @@ export default async function Home() {
 
       <section className="mt-14">
         <h2 className="sr-only">{t.techStack}</h2>
-        <ul className=" flex flex-wrap gap-5">
+        <ul className="flex flex-wrap justify-center gap-5 sm:justify-start">
           {profile.techStack.map((tech) => (
             <li key={tech.icon}>
               <Tooltip>
