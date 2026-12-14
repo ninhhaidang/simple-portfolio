@@ -51,17 +51,18 @@ export const profile: Profile = {
     { label: "X", href: "https://x.com/ninhhaidang", icon: "x" },
     { label: "Email", href: "mailto:ninhhaidangg@gmail.com", icon: "email" },
   ],
-  // Grouped: cloud platforms, then desktop remote sensing and GIS software, then Python and Git.
+  // Code-driven tools first, then desktop software by how often it's used (ENVI, Metashape occasional).
   techStack: [
     { name: "Google Earth Engine", icon: "googleearthengine" },
     { name: "openEO", icon: "openeo" },
+    { name: "Python", icon: "python" },
+    { name: "scikit-learn", icon: "scikitlearn" },
+    { name: "Git", icon: "git" },
     { name: "ESA SNAP", icon: "esasnap" },
-    { name: "ENVI", icon: "envi" },
-    { name: "Metashape", icon: "metashape" },
     { name: "QGIS", icon: "qgis" },
     { name: "ArcGIS Pro", icon: "arcgis" },
     { name: "RustGIS", icon: "rustgis" },
-    { name: "Python", icon: "python" },
-    { name: "Git", icon: "git" },
+    { name: "ENVI", icon: "envi" },
+    { name: "Metashape", icon: "metashape" },
   ],
 };

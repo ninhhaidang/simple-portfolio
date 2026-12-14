@@ -108,7 +108,7 @@ export default async function Home() {
                     width={44}
                     height={44}
                     unoptimized
-                    className={cn("size-11 opacity-75 grayscale transition hover:opacity-100 hover:grayscale-0", tech.invertOnDark && "dark:invert")}
+                    className={cn("size-11", tech.invertOnDark && "dark:invert")}
                   />
                 </TooltipTrigger>
                 <TooltipContent>{tech.name}</TooltipContent>
