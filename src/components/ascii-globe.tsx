@@ -5,8 +5,10 @@ import { frame, type Kind } from "@/lib/globe";
 
 const COLOR: Record<Kind, string> = {
   " ": "",
-  o: "text-muted-foreground/45",
+  o: "text-sky-700/45 dark:text-sky-300/35",
   l: "text-foreground",
+  i: "text-sky-600 dark:text-sky-300",
+  v: "text-rose-500 dark:text-rose-300",
   s: "text-emerald-600 dark:text-emerald-400",
   x: "font-bold text-emerald-600 dark:text-emerald-400",
   h: "font-bold text-rose-600 dark:text-rose-400",
@@ -41,11 +43,9 @@ export function AsciiGlobe() {
     const pre = ref.current!;
     const start = performance.now();
     let raf = 0;
-    let last = 0;
+    // Every display frame: the coasts' partial glyphs only read as motion if they change in step with it.
     const tick = (now: number) => {
       raf = requestAnimationFrame(tick);
-      if (now - last < 50) return; // ~20 fps reads as a terminal, not a video
-      last = now;
       pre.innerHTML = html((now - start) / 1000);
     };
     raf = requestAnimationFrame(tick);
@@ -58,7 +58,7 @@ export function AsciiGlobe() {
       aria-hidden
       // Same frame on server and client; guards against last-digit trig differences between engines.
       suppressHydrationWarning
-      className="shrink-0 self-center font-mono text-[9px] leading-[9px] sm:text-[10px] sm:leading-[10px] select-none"
+      className="shrink-0 self-center font-mono text-[8px] leading-[8px] sm:text-[9px] sm:leading-[9px] select-none"
       dangerouslySetInnerHTML={{ __html: initial }}
     />
   );
