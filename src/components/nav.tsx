@@ -34,7 +34,7 @@ export function Nav({
   ];
 
   return (
-    <header className="mx-auto flex max-w-3xl items-center justify-between px-4 py-6">
+    <header className="mx-auto flex max-w-5xl items-center justify-between px-4 py-6">
       <nav className="flex gap-6 text-sm">
         {items.map((item) => (
           <Link

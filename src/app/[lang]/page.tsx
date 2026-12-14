@@ -39,56 +39,57 @@ export default async function Home() {
 
   return (
     <>
-      <section className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-5">
-          <Image
-            src={profile.avatar}
-            alt={profile.name}
-            width={88}
-            height={88}
-            preload
-            unoptimized={profile.avatar.endsWith(".svg")}
-            className="size-20 shrink-0 rounded-2xl border bg-card object-cover shadow-sm sm:size-22"
-          />
-          <div>
-            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{profile.name}</h1>
-            <p className="mt-1 text-lg text-muted-foreground">{profile.title[lang]}</p>
+      {/* Profile beside the globe, so the globe's height doesn't push it apart. */}
+      <section className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+        <div className="min-w-0">
+          <div className="flex items-center gap-5">
+            <Image
+              src={profile.avatar}
+              alt={profile.name}
+              width={88}
+              height={88}
+              preload
+              unoptimized={profile.avatar.endsWith(".svg")}
+              className="size-20 shrink-0 rounded-2xl border bg-card object-cover shadow-sm sm:size-22"
+            />
+            <div>
+              <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{profile.name}</h1>
+              <p className="mt-1 text-lg text-muted-foreground">{profile.title[lang]}</p>
+            </div>
           </div>
+
+          <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-3">
+            {facts.map(({ label, icon: FactIcon, value }) => (
+              <div key={label}>
+                <dt className="sr-only">{label}</dt>
+                <dd className="flex items-center gap-2 text-[17px]">
+                  <FactIcon className="size-4 shrink-0 text-muted-foreground" />
+                  {value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          <p className="mt-3 text-[17px] leading-8 text-muted-foreground">{profile.bio[lang]}</p>
+
+          <ul className="mt-6 flex flex-wrap gap-5">
+            {profile.socials.map((s) => (
+              <li key={s.href}>
+                <a
+                  href={s.href}
+                  aria-label={s.label}
+                  title={s.label}
+                  {...(s.icon !== "email" && { target: "_blank", rel: "noopener noreferrer" })}
+                  className="block text-foreground/70 transition-colors hover:text-foreground"
+                >
+                  <Icon icon={s.icon} />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
         <AsciiGlobe />
       </section>
-
-      <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-3">
-        {facts.map(({ label, icon: FactIcon, value }) => (
-          <div key={label}>
-            <dt className="sr-only">{label}</dt>
-            <dd className="flex items-center gap-2 text-[17px]">
-              <FactIcon className="size-4 shrink-0 text-muted-foreground" />
-              {value}
-            </dd>
-          </div>
-        ))}
-      </dl>
-
-      <p className="mt-10 text-[17px] leading-8 text-muted-foreground [&_strong]:font-medium [&_strong]:text-foreground">
-        {profile.bio[lang]}
-      </p>
-
-      <ul className="mt-10 flex flex-wrap gap-5">
-        {profile.socials.map((s) => (
-          <li key={s.href}>
-            <a
-              href={s.href}
-              aria-label={s.label}
-              title={s.label}
-              {...(s.icon !== "email" && { target: "_blank", rel: "noopener noreferrer" })}
-              className="block text-foreground/70 transition-colors hover:text-foreground"
-            >
-              <Icon icon={s.icon} />
-            </a>
-          </li>
-        ))}
-      </ul>
 
       <Suspense fallback={<div className="mt-14 aspect-[53/10]" />}>
         <ContributionGraph />

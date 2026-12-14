@@ -17,7 +17,7 @@ export default async function About() {
   return (
     <article>
       <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{dict[lang].nav.about}</h1>
-      <div className="mt-8">
+      <div className="mt-8 max-w-prose">
         <Content />
       </div>
     </article>

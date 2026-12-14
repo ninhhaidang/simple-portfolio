@@ -58,7 +58,7 @@ export function AsciiGlobe() {
       aria-hidden
       // Same frame on server and client; guards against last-digit trig differences between engines.
       suppressHydrationWarning
-      className="shrink-0 font-mono text-[9px] leading-[9px] sm:text-[10px] sm:leading-[10px] select-none"
+      className="shrink-0 self-center font-mono text-[9px] leading-[9px] sm:text-[10px] sm:leading-[10px] select-none"
       dangerouslySetInnerHTML={{ __html: initial }}
     />
   );

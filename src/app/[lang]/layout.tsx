@@ -44,8 +44,8 @@ export default async function RootLayout({ children, modal }: LayoutProps<"/[lan
       <body className="bg-grid min-h-dvh">
         <TooltipProvider>
           <Nav lang={lang} labels={{ ...t.nav, toggleTheme: t.toggleTheme }} />
-          <main className="mx-auto max-w-3xl px-4 pt-12 pb-16">{children}</main>
-          <footer className="mx-auto max-w-3xl px-4 pb-10 text-sm text-muted-foreground">
+          <main className="mx-auto max-w-5xl px-4 pt-12 pb-16">{children}</main>
+          <footer className="mx-auto max-w-5xl px-4 pb-10 text-sm text-muted-foreground">
             <p className="border-t pt-10">
               {t.footer}{" "}
               <a

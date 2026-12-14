@@ -35,7 +35,7 @@ export const dict = {
     notFound: "Không tìm thấy trang này.",
     backHome: "Về trang chủ",
     close: "Đóng",
-    footer: "Bạn đang làm một bài toán viễn thám? Gửi email cho tôi:",
+    footer: "Liên hệ:",
   },
   en: {
     nav: { home: "Home", about: "About" },
@@ -56,6 +56,6 @@ export const dict = {
     notFound: "This page could not be found.",
     backHome: "Back home",
     close: "Close",
-    footer: "Working on a remote sensing problem? Email me:",
+    footer: "Contact:",
   },
 } satisfies Localized<unknown>;
