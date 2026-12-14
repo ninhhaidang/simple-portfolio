@@ -41,8 +41,8 @@ export const profile: Profile = {
     en: "Remote sensing engineer working with optical and radar satellite imagery, from raw-image processing to maps and figures with assessed accuracy.",
   },
   bio: {
-    vi: "Tôi làm viễn thám với ảnh quang học và radar cho mọi loại bài toán, từ xử lý ảnh gốc đến bản đồ và số liệu đã đánh giá độ chính xác.",
-    en: "I do remote sensing with optical and radar imagery for any kind of problem, from raw-image processing to maps and figures with assessed accuracy.",
+    vi: "Tôi làm viễn thám với ảnh quang học và radar cho mọi loại bài toán, từ xử lý ảnh đến bản đồ, số liệu và hệ thống cảnh báo.",
+    en: "I do remote sensing with optical and radar imagery for any kind of problem, from image processing to maps, statistics and alert systems.",
   },
   githubUsername: "ninhhaidang",
   socials: [
