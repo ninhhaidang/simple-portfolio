@@ -8,10 +8,10 @@ import { getLocale } from "@/i18n/server";
 
 const LEVEL_CLASS: Record<Level, string> = {
   0: "bg-foreground/[0.06]",
-  1: "bg-foreground/20",
-  2: "bg-foreground/35",
-  3: "bg-foreground/55",
-  4: "bg-foreground/80",
+  1: "bg-forest/25",
+  2: "bg-forest/45",
+  3: "bg-forest/70",
+  4: "bg-forest",
 };
 
 export async function ContributionGraph() {
@@ -35,7 +35,7 @@ export async function ContributionGraph() {
         {g.months.map((m) => (
           <span
             key={m.col}
-            className="mb-1 text-[9px] whitespace-nowrap text-muted-foreground uppercase sm:text-[10px] sm:tracking-wider"
+            className="mb-1 text-[9px] whitespace-nowrap text-muted-foreground sm:text-[10px]"
             // Clamp the span so a label near the end can't add implicit columns.
             style={{ gridColumn: `${m.col + 1} / span ${Math.min(3, g.columns - m.col)}`, gridRow: 1 }}
           >
@@ -51,7 +51,7 @@ export async function ContributionGraph() {
           />
         ))}
       </div>
-      <div className="mt-3 flex items-center justify-between gap-4 text-[11px] tracking-widest text-muted-foreground uppercase">
+      <div className="mt-3 flex items-center justify-between gap-4 text-xs text-muted-foreground">
         <span>
           <span className="font-medium text-foreground">{g.total.toLocaleString(lang)}</span>{" "}
           {t.contributions} · {g.years}

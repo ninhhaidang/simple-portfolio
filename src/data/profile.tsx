@@ -9,7 +9,7 @@ export type Profile = {
   /** Public URL of the site, used for canonical links and the sitemap. */
   siteUrl: string;
   name: string;
-  /** File in /public. Replace /avatar.svg with your own photo (png/jpg/webp). */
+  /** File in /public: a square photo (png/jpg/webp) or svg. */
   avatar: string;
   title: Localized;
   location: Localized;
@@ -32,7 +32,7 @@ export type Profile = {
 export const profile: Profile = {
   siteUrl: "https://ninhhaidang.com",
   name: "Ninh Hải Đăng",
-  avatar: "/avatar.svg",
+  avatar: "/avatar.jpg",
   title: { vi: "Kỹ sư Viễn thám", en: "Remote Sensing Engineer" },
   location: { vi: "Hà Nội, Việt Nam", en: "Hanoi, Vietnam" },
   email: "ninhhaidangg@gmail.com",

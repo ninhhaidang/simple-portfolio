@@ -107,7 +107,7 @@ export default async function Home() {
                     width={44}
                     height={44}
                     unoptimized
-                    className={cn("size-11", tech.invertOnDark && "dark:invert")}
+                    className={cn("size-11 opacity-75 grayscale transition hover:opacity-100 hover:grayscale-0", tech.invertOnDark && "dark:invert")}
                   />
                 </TooltipTrigger>
                 <TooltipContent>{tech.name}</TooltipContent>
@@ -126,7 +126,7 @@ export default async function Home() {
                 <Link
                   href={localePath(lang, `/projects/${p.slug}`)}
                   scroll={false}
-                  className="flex h-full flex-col rounded-xl border bg-card p-5 shadow-sm transition-colors hover:border-foreground/25"
+                  className="flex h-full flex-col rounded-xl border bg-card p-5 transition-colors hover:border-forest/50"
                 >
                   <div className="flex items-baseline justify-between gap-3">
                     <h3 className="font-semibold">{p.name}</h3>
