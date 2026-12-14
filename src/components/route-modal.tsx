@@ -37,7 +37,7 @@ export function RouteModal({
             aria-label={label}
             // The popup itself scrolls: a separate scrolling div becomes a Tab stop in Chrome
             // that Base UI's focus trap doesn't know about, letting focus escape the dialog.
-            className="h-dvh w-full overflow-y-auto overscroll-contain bg-background shadow-xl transition-[opacity,scale] duration-150 outline-none data-starting-style:scale-[0.98] data-starting-style:opacity-0 sm:h-auto sm:max-h-[calc(100dvh-3rem)] sm:max-w-3xl sm:rounded-xl sm:border"
+            className="h-dvh w-full overflow-y-auto overscroll-contain bg-background shadow-xl transition-[opacity,scale] duration-150 outline-none data-starting-style:scale-[0.98] data-starting-style:opacity-0 sm:h-auto sm:max-h-[min(90dvh,60rem)] sm:max-w-3xl sm:rounded-xl sm:border"
           >
             <div className="pointer-events-none sticky top-0 z-10 flex justify-end p-3">
               <Dialog.Close

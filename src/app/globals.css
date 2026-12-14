@@ -124,6 +124,11 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
+    /* Scrollbars hidden everywhere; wheel, touch and keyboard scrolling still work. */
+    scrollbar-width: none;
+  }
+  *::-webkit-scrollbar {
+    display: none;
   }
   body {
     @apply bg-background text-foreground;
