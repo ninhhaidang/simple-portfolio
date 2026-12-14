@@ -1,0 +1,19 @@
+AI agents work fast, so research mistakes arrive fast too: choosing the metric after seeing results, calling a gain inside the noise an "improvement", letting validation data leak into training, or typing a number straight into a results table. remote-sensing-skills is a Claude Code plugin that prevents these with files and scripts rather than reminders. It does not process imagery; GDAL, SNAP, Earth Engine or the user's own code still do that. Instead it manages how remote sensing research is done, from literature review and planning through data preparation, experiments and evaluation to writing.
+
+## Approach
+
+- **17 skills:** 9 workflow skills that guide the agent step by step and 8 knowledge skills, backed by 20 reference packs on sensors (SAR, multispectral, hyperspectral, thermal, LiDAR, UAV, DEM...) and methods.
+- **Plan locked before results:** the plan and the primary metric are locked by the user. The agent cannot unlock them or open the test set on its own.
+- **Experiment ledger:** every run has a parent run and changes one parameter. Results are compared with a noise floor measured from repeated runs and labelled better, worse or within noise.
+- **3 hooks:** one of them blocks the agent from editing metrics files, the ledger and reports directly, so every number is copied from script output.
+- **Evaluation:** data splits by spatial or temporal block; map accuracy and area estimation following Olofsson et al. (2014); citations checked against CrossRef.
+
+## Outputs and testing
+
+- Open source under the MIT license, installable through the Claude Code plugin marketplace, with READMEs in English and Vietnamese.
+- Written in Python using only the standard library.
+- 38 automated tests; CI runs them on 2 Python versions (3.9 and 3.13).
+
+## Limitations
+
+The plugin has not yet been used with an agent on a real project. Most reference packs are still general knowledge and have not all been checked against sources. The hook is a guard rail against accidents, not a security boundary.

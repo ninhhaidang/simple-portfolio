@@ -1,0 +1,19 @@
+FMS 2026 is a forest-loss detection system built on Sentinel-2 imagery that I developed at GFD (Greenfield Consulting & Development Ltd.). It runs on Google Earth Engine for 7 provinces on a 15-day cycle (24 periods a year). Optical imagery is often cloudy, and clouds are easily mistaken for forest loss, producing false alerts. Every false alert costs someone time to check, so alert reliability matters as much as catching every loss.
+
+## Approach
+
+- **Redesign from v1 to v2.** Each period's cloud-filled composite is stored as a fixed asset, and composite creation is split from detection. Each period builds on the previous period's asset instead of recomputing the whole series.
+- **Per-pixel provenance.** 5 extra bands record which date a pixel came from, how old it is and its cloud probability, so every alert can be traced back to the source imagery.
+- **Filtering cloud false alarms.** An analysis of 5,004 alert polygons labelled true or false showed that cloud-driven polygons have much more variable NDVI inside them than real forest loss. From that I built a polygon-level NDVI standard deviation filter.
+- **Open-pit mining.** Extended the system to detect open-pit mining in Binh Thuan across 108 mine lots, using the bare soil index (BSI).
+- **openEO.** Trialled moving the pipeline to openEO / Copernicus Data Space to reduce dependence on a single platform.
+
+## Results
+
+- Alert precision rose from **75% to 97%** (Quang Ngai, period 15/2026, verified by image interpretation), and correct alerts went from 21 to 964.
+- The NDVI standard deviation filter raised precision from **93.05% to 99.73%** while keeping 95.2% of true alerts.
+- The GEE compute cost of one image export task dropped **about 118 times**, from 86,519 to 733 EECU-seconds.
+
+## Limitations
+
+True/false labels come from image interpretation, not field data, so these figures measure precision but not how many losses were missed. The evaluations so far use data from Quang Ngai only, and the openEO version is still a trial.

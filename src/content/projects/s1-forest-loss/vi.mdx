@@ -1,0 +1,18 @@
+Ba Tơ là vùng miền núi của Quảng Ngãi với khoảng 99.300 ha rừng, nơi mây che phủ phần lớn thời gian nên ảnh quang học khó dùng để theo dõi rừng đều đặn. Radar Sentinel-1 chụp xuyên mây, ngày hay đêm, nên là nguồn dữ liệu phù hợp để phát hiện sớm các vùng rừng bị mất. Đây là một nghiên cứu nội bộ nhằm dựng một pipeline cảnh báo mất rừng hoàn chỉnh từ ảnh radar.
+
+## Cách làm
+
+- Cài đặt phương pháp bóng radar và tỉ số biến động radar RCR theo Bouvet et al. (2018) và Mermoz et al. (2021), dùng ảnh Sentinel-1 phân cực VH.
+- Chạy trên dữ liệu thật của một năm (9/2025 đến 8/2026): 117 ảnh từ 2 quỹ đạo, một bay lên và một bay xuống.
+- Tiền xử lý ảnh ra γ⁰ bằng ESA SNAP 14: quỹ đạo chính xác, trừ nhiễu nhiệt, ghép slice và hiệu chỉnh địa hình Range-Doppler.
+- Thay mặt nạ độ dốc trên 15° của bài báo gốc bằng mặt nạ vùng khuất (layover và bóng địa hình) tính từ DEM theo hình học chụp của từng quỹ đạo, vì ở địa hình dốc, vùng mà radar không nhìn thấy phụ thuộc vào hướng chụp chứ không chỉ vào độ dốc.
+
+## Sản phẩm
+
+- Lớp đa giác cảnh báo cho từng quỹ đạo, kèm diện tích và khoảng ngày phát hiện.
+- Raster ngày phát hiện cho từng quỹ đạo.
+- Khoảng 160 unit test, các quyết định thiết kế được ghi lại bằng ADR, kèm báo cáo tiến độ viết cho người ngoài ngành.
+
+## Hạn chế
+
+Độ chính xác của cảnh báo chưa được kiểm định với mẫu tham chiếu, và các ngưỡng phát hiện chưa được hiệu chỉnh riêng cho Ba Tơ. Vì vậy diện tích cảnh báo hiện là diện tích nghi mất rừng, chưa phải số đo mất rừng.

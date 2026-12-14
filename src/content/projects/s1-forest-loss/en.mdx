@@ -1,0 +1,18 @@
+Ba To is a mountainous area of Quang Ngai province with about 99,300 ha of forest, and it is cloudy for much of the year, so optical imagery cannot track the forest reliably. Sentinel-1 radar sees through clouds, day or night, which makes it a good fit for early detection of forest loss. This internal research project built a complete forest-loss alert pipeline from radar imagery.
+
+## Approach
+
+- Implemented the radar shadow and radar change ratio (RCR) methods from Bouvet et al. (2018) and Mermoz et al. (2021), using VH-polarized Sentinel-1 imagery.
+- Ran it on one year of real data (September 2025 to August 2026): 117 scenes from 2 orbits, one ascending and one descending.
+- Preprocessed the scenes to γ⁰ in ESA SNAP 14: precise orbits, thermal noise removal, slice assembly and Range-Doppler terrain correction.
+- Replaced the original paper's slope-above-15° mask with an occlusion mask (layover and terrain shadow) computed from the DEM using each orbit's viewing geometry, because in steep terrain what the radar cannot see depends on the look direction, not just on slope.
+
+## Outputs
+
+- A layer of alert polygons for each orbit, with area and detection date range.
+- A detection-date raster for each orbit.
+- About 160 unit tests, design decisions recorded as ADRs, and a progress report written for non-specialists.
+
+## Limitations
+
+Alert accuracy has not yet been validated against reference samples, and the detection thresholds have not been calibrated for Ba To. The alert area is therefore suspected forest loss, not a measurement of forest loss.

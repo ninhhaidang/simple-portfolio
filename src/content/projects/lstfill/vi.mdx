@@ -1,0 +1,24 @@
+MODIS đo nhiệt độ bề mặt đất (LST) hằng ngày ở độ phân giải 1 km, nhưng mây che mất nhiều pixel nên chuỗi dữ liệu bị thủng lỗ chỗ. Muốn dùng LST như một chuỗi liên tục thì phải lấp các khoảng trống đó, đồng thời phải biết giá trị lấp sai bao nhiêu. lstfill là package Python làm cả hai việc.
+
+## Cách làm
+
+- **Dữ liệu:** MODIS Terra (MOD11A1) và Aqua (MYD11A1) phiên bản 6.1, tải qua NASA AppEEARS. Bốn kênh được xử lý độc lập: Terra ngày, Terra đêm, Aqua ngày, Aqua đêm.
+- **Đường mùa vụ:** với từng pixel, khớp một đường mùa vụ điều hòa (chu kỳ năm và nửa năm) từ các quan sát hợp lệ.
+- **Lấp phần dư:** lấy quan sát trừ đường mùa vụ, lấp phần dư theo thời gian trước (cửa sổ ±16 ngày), chỗ còn trống thì lấp theo không gian từ pixel lân cận, cuối cùng mới dùng riêng đường mùa vụ. Giá trị quan sát thật được giữ nguyên.
+- **Nguồn gốc:** mỗi giá trị đầu ra được gắn nhãn cho biết nó là quan sát, lấp theo thời gian, lấp theo không gian, chỉ từ đường mùa vụ, hay không có dữ liệu.
+
+## Kiểm chứng
+
+Tôi che đi các quan sát thật bằng hình dạng mây thật mượn từ ngày khác, chạy lấp rồi so với giá trị gốc. Phương pháp mới được so với phương pháp cũ và với cách chỉ dùng đường mùa vụ trên cùng một tập pixel và lặp lại qua 40 lần chạy.
+
+## Kết quả
+
+- Tại Đồng bằng sông Hồng năm 2019 (365 ngày, 13.642 pixel đất liền mỗi kênh), RMSE giảm so với phương pháp cũ ở cả 4 kênh, ví dụ Terra ban đêm **2,41 → 1,80 °C**, Aqua ban ngày **3,47 → 2,80 °C**.
+- Phương pháp mới thắng trong **38/40** lần chạy lặp.
+- Đầu ra là bộ NetCDF cho 4 kênh, phát hành kèm checksum. Package có CLI, CI trên GitHub Actions và hơn 130 test.
+
+## Hạn chế
+
+- Mới chạy thật cho một vùng, một năm; chưa phủ toàn Việt Nam và chưa so với trạm mặt đất.
+- Đường mùa vụ được khớp từ một năm dữ liệu, chưa kiểm chứng sang năm khác.
+- Ban ngày chỉ chấm được khoảng 46–49% số pixel bị che, và giá trị lấp ban ngày có xu hướng lạnh hơn thực tế khoảng 1,5 °C.

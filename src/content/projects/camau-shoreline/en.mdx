@@ -1,0 +1,19 @@
+Ca Mau's coast is low-lying delta land fringed with mangroves, where erosion and accretion happen side by side. This project, built at GFD, is a Python pipeline that extracts Ca Mau's shoreline every year from Sentinel-2 imagery for 2019–2025 and measures how fast the coast advances or retreats at each point along it. The hard part in Ca Mau is the dense network of aquaculture ponds and canals: a plain water threshold would trace the inland water too.
+
+## Approach
+
+- **Data:** on Google Earth Engine, build a cloud-free median composite for each year from Sentinel-2 with s2cloudless cloud masking, exported as 4 bands at 10 m.
+- **Shoreline extraction:** compute **MNDWI** from the Green and SWIR1 bands and separate water with an automatic **Otsu threshold**.
+- **Separating the sea from ponds and canals:** a morphological opening (300 m radius) cuts narrow canals, then connected-component labelling keeps only the largest water body touching the image edge, which is the sea. The shoreline is traced with marching squares, dropping segments shorter than 5 km. The method simplifies the CoastSat toolkit (Vos et al. 2019).
+- **Shore-normal transects:** using the 2019 shoreline as the baseline, place transects perpendicular to the coast **every 500 m**, each 1,000 m long.
+- **Rate of change:** for each transect, measure the distance from its origin to each year's shoreline, then fit a linear regression to get a rate in m/year. A transect is classed as eroding when the shore retreats more than 1 m/year, accreting when it advances more than 1 m/year, and stable otherwise.
+
+## Outputs
+
+- The shoreline for each year from 2019 to 2025 as GeoJSON.
+- Transects, distances by year, and the erosion or accretion rate with R² for each transect (CSV, plus GeoJSON for QGIS).
+- An overlay map of all years' shorelines, an erosion and accretion rate map, and a time-series chart for each transect.
+
+## Limitations
+
+The pipeline does not correct for tides; with a tidal range of about 2–3 m in Ca Mau, the shoreline position can shift by an estimated 10–20 m horizontally. The extracted shorelines have not yet been checked against field survey data.

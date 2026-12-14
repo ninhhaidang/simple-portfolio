@@ -1,0 +1,19 @@
+The "Dancing with the SARs" challenge at NASA Space Apps Challenge 2026 asked teams to put radar data from the NISAR mission to work. Our team of 3, which I led, chose Hung Yen province (about 2,570 km²) in the Red River Delta, where only about 32% of the province had cloud-free optical imagery over the period. So both change detection and a 4-class land-cover map (water, vegetation, bare soil, built-up/village) were made **from radar alone**, with no need to wait for clear skies.
+
+## Approach
+
+- **Data:** NISAR L-band imagery in HH and HV polarizations from 3 acquisition dates (22 Oct, 27 Oct and 3 Nov 2026). Sentinel-2 imagery was used only to draw labels, never as a model input.
+- **Change detection:** a log-ratio statistical test between two dates, built on a Gamma speckle noise model, to separate real change from the random fluctuation of radar.
+- **Land-cover classification:** 12 radar features per 20 m cell, with 14 machine learning models compared. Models were evaluated with 5 km spatial-block cross-validation, so scores are not inflated by training and test samples sitting next to each other.
+- **Area of applicability:** the model's Area of Applicability (Meyer & Pebesma 2021) was mapped, marking where input data are close enough to the training data for predictions to be trusted.
+
+## Results
+
+- Random Forest reached a **balanced accuracy of about 93%** (95% confidence interval: 90.5–95.0%).
+- Quantified an inflation of about 3 points when samples are split at random instead of by spatial block.
+- Using all 3 dates clearly beats a single date (93.1% versus 83.4–85.6%).
+- Everything was done within the 2 days of the event, including an [interactive web map](https://dwts.ninhhaidang.com) (Astro, React, MapLibre) and a chatbot that answers questions about the project, deployed with Docker. The source is public on [GitHub](https://github.com/ninhhaidang/ns05005-dancing-with-the-sars).
+
+## Limitations
+
+The 93% figure is measured on pure single-class cells, not the accuracy of the whole map, and the project has no independent test set yet. About 8.3% of the province lies outside the model's area of applicability, so results there should be read with care.

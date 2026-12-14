@@ -1,0 +1,19 @@
+FMS 2026 là hệ thống phát hiện mất rừng từ ảnh Sentinel-2 mà tôi phát triển tại GFD (Greenfield Consulting & Development Ltd.), chạy trên Google Earth Engine cho 7 tỉnh với chu kỳ 15 ngày (24 kỳ mỗi năm). Ảnh quang học thường bị mây che, và mây dễ bị nhận nhầm thành mất rừng, sinh ra cảnh báo giả. Mỗi cảnh báo sai đều tốn công kiểm tra, nên độ tin cậy của cảnh báo quan trọng không kém việc phát hiện đủ.
+
+## Cách làm
+
+- **Thiết kế lại từ v1 lên v2.** Ảnh tổng hợp bù mây của mỗi kỳ được lưu thành asset cố định, và bước tạo ảnh được tách khỏi bước phát hiện. Mỗi kỳ chỉ cần dựa trên asset của kỳ trước thay vì tính lại cả chuỗi.
+- **Nguồn gốc từng pixel.** Thêm 5 band ghi lại pixel lấy từ ngày nào, cũ bao nhiêu ngày, xác suất mây ra sao, để đối soát mỗi cảnh báo với ảnh gốc.
+- **Lọc cảnh báo giả do mây.** Phân tích 5.004 đa giác cảnh báo đã gắn nhãn đúng/sai cho thấy đa giác do mây có NDVI bên trong biến động mạnh hơn hẳn đa giác mất rừng thật. Từ đó tôi xây bộ lọc độ lệch chuẩn NDVI ở cấp đa giác.
+- **Khai thác khoáng sản lộ thiên.** Mở rộng hệ thống sang phát hiện khai thác lộ thiên tại Bình Thuận cho 108 lô mỏ, dùng chỉ số đất trống BSI.
+- **openEO.** Thử nghiệm chuyển pipeline sang openEO / Copernicus Data Space để giảm phụ thuộc vào một nền tảng duy nhất.
+
+## Kết quả
+
+- Precision cảnh báo tăng từ **75% lên 97%** (Quảng Ngãi, kỳ 15/2026, kiểm chứng bằng giải đoán ảnh), số cảnh báo đúng tăng từ 21 lên 964.
+- Bộ lọc độ lệch chuẩn NDVI nâng precision từ **93,05% lên 99,73%** mà vẫn giữ 95,2% cảnh báo thật.
+- Chi phí tính toán GEE của một tác vụ xuất ảnh giảm **khoảng 118 lần**, từ 86.519 xuống 733 EECU-giây.
+
+## Hạn chế
+
+Nhãn đúng/sai đến từ giải đoán ảnh chứ không có dữ liệu thực địa, nên các con số trên đo precision chứ chưa đo được tỷ lệ bỏ sót. Các phép đánh giá cũng mới làm trên dữ liệu Quảng Ngãi, còn bản openEO vẫn ở mức thử nghiệm.

@@ -1,0 +1,24 @@
+MODIS measures land surface temperature (LST) every day at 1 km resolution, but clouds hide many pixels, leaving the time series full of holes. Using LST as a continuous series means filling those gaps and knowing how wrong the filled values are. lstfill is a Python package that does both.
+
+## Approach
+
+- **Data:** MODIS Terra (MOD11A1) and Aqua (MYD11A1) version 6.1, downloaded through NASA AppEEARS. Four channels are processed independently: Terra day, Terra night, Aqua day, Aqua night.
+- **Seasonal curve:** for each pixel, fit a harmonic seasonal curve (annual and semi-annual cycles) to the valid observations.
+- **Residual filling:** subtract the seasonal curve from the observations, fill the residuals in time first (a ±16-day window), then fill what is left in space from neighbouring pixels, and fall back to the seasonal curve alone only at the end. Real observations are never changed.
+- **Provenance:** every output value is labelled as observed, filled in time, filled in space, seasonal curve only, or no data.
+
+## Validation
+
+I hid real observations using real cloud shapes borrowed from other days, ran the fill, and compared the result with the original values. The new method was compared with the old method and with the seasonal curve alone on the same set of pixels and repeated across 40 runs.
+
+## Results
+
+- Over the Red River Delta in 2019 (365 days, 13,642 land pixels per channel), RMSE dropped compared with the old method on all 4 channels, for example Terra night **2.41 → 1.80 °C** and Aqua day **3.47 → 2.80 °C**.
+- The new method won **38 of 40** repeated runs.
+- The output is a set of NetCDF files for the 4 channels, released with checksums. The package has a CLI, CI on GitHub Actions and more than 130 tests.
+
+## Limitations
+
+- Run on real data for one region and one year only; not yet nationwide or checked against ground stations.
+- The seasonal curve is fitted from a single year and untested on other years.
+- During the day only about 46–49% of the hidden pixels could be scored, and daytime filled values tend to run about 1.5 °C colder than reality.

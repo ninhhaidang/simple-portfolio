@@ -1,0 +1,19 @@
+Đề bài "Dancing with the SARs" của NASA Space Apps Challenge 2026 yêu cầu khai thác dữ liệu radar của sứ mệnh NISAR. Nhóm 3 người do tôi làm trưởng nhóm chọn tỉnh Hưng Yên (khoảng 2.570 km²) ở đồng bằng sông Hồng, nơi chỉ khoảng 32% diện tích tỉnh có ảnh quang học không mây trong giai đoạn này. Vì vậy cả phát hiện biến động lẫn bản đồ lớp phủ 4 lớp (nước, thực vật, đất trống, đô thị/làng) đều được làm **chỉ từ ảnh radar**, không cần chờ trời quang.
+
+## Cách làm
+
+- **Dữ liệu:** ảnh NISAR L-band phân cực HH và HV của 3 ngày chụp (22/10, 27/10 và 3/11/2026). Ảnh Sentinel-2 chỉ dùng để vẽ nhãn, không đưa vào mô hình.
+- **Phát hiện biến động:** kiểm định thống kê log-ratio giữa hai ngày, dựa trên mô hình nhiễu speckle Gamma, để tách thay đổi thật khỏi dao động ngẫu nhiên của radar.
+- **Phân loại lớp phủ:** 12 đặc trưng radar cho mỗi ô 20 m, so sánh 14 mô hình học máy. Mô hình được đánh giá bằng kiểm định chéo theo khối không gian 5 km để điểm số không bị thổi phồng do mẫu huấn luyện và mẫu kiểm tra nằm sát nhau.
+- **Vùng áp dụng:** xác định vùng áp dụng của mô hình (Area of Applicability, Meyer & Pebesma 2021), tức những nơi dữ liệu đầu vào đủ giống dữ liệu huấn luyện để dự đoán đáng tin.
+
+## Kết quả
+
+- Random Forest đạt **balanced accuracy khoảng 93%** (khoảng tin cậy 95%: 90,5–95,0%).
+- Định lượng được mức thổi phồng khoảng 3 điểm nếu chia mẫu ngẫu nhiên thay vì theo khối không gian.
+- Dùng cả 3 ngày chụp cho kết quả tốt hơn hẳn chỉ dùng 1 ngày (93,1% so với 83,4–85,6%).
+- Toàn bộ hoàn thành trong 2 ngày thi, gồm cả [web map tương tác](https://dwts.ninhhaidang.com) (Astro, React, MapLibre) và chatbot hỏi đáp về dự án, triển khai bằng Docker. Mã nguồn công khai trên [GitHub](https://github.com/ninhhaidang/ns05005-dancing-with-the-sars).
+
+## Hạn chế
+
+Con số 93% đo trên các ô thuần một lớp, không phải độ chính xác của cả bản đồ, và dự án chưa có tập kiểm tra độc lập. Khoảng 8,3% diện tích tỉnh nằm ngoài vùng áp dụng của mô hình, nên kết quả ở đó cần được đọc thận trọng.

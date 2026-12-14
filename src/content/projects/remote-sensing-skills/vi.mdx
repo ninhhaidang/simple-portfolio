@@ -1,0 +1,19 @@
+AI agent làm việc rất nhanh, nên lỗi phương pháp trong nghiên cứu cũng đến nhanh: chọn chỉ số đánh giá sau khi đã thấy kết quả, coi một mức tăng nằm trong nhiễu là "cải thiện", để dữ liệu kiểm định rò sang tập huấn luyện, hay tự gõ số vào bảng kết quả. remote-sensing-skills là plugin cho Claude Code giúp ngăn những lỗi này bằng file và script thay vì lời nhắc. Plugin không xử lý ảnh; GDAL, SNAP, Earth Engine hay mã của người dùng vẫn làm phần đó. Plugin quản lý cách làm nghiên cứu viễn thám, từ tổng quan tài liệu, lập kế hoạch, chuẩn bị dữ liệu, chạy thí nghiệm, đánh giá đến viết bài.
+
+## Cách làm
+
+- **17 skill:** 9 skill quy trình dẫn agent qua từng bước và 8 skill kiến thức, kèm 20 tài liệu tham khảo về cảm biến (SAR, đa phổ, siêu phổ, nhiệt, LiDAR, UAV, DEM...) và phương pháp.
+- **Chốt kế hoạch trước khi có kết quả:** kế hoạch và chỉ số đánh giá chính do người dùng khóa. Agent không tự mở khóa hay tự mở tập test được.
+- **Sổ thí nghiệm:** mỗi lần chạy có một lần chạy gốc và chỉ đổi một tham số. Kết quả được so với ngưỡng nhiễu đo từ các lần chạy lặp, rồi xếp vào một trong ba nhóm: tốt hơn, kém hơn, hoặc nằm trong nhiễu.
+- **3 hook:** trong đó một hook chặn agent sửa trực tiếp file chỉ số, sổ thí nghiệm và báo cáo, nên mọi con số đều được chép từ đầu ra của script.
+- **Đánh giá:** chia dữ liệu theo khối không gian hoặc thời gian; đánh giá độ chính xác bản đồ và ước lượng diện tích theo Olofsson et al. (2014); kiểm tra trích dẫn qua CrossRef.
+
+## Đầu ra và kiểm thử
+
+- Plugin mã nguồn mở theo giấy phép MIT, cài được qua marketplace của Claude Code, có README tiếng Anh và tiếng Việt.
+- Viết bằng Python, chỉ dùng thư viện chuẩn.
+- 38 test tự động; CI chạy trên 2 phiên bản Python (3.9 và 3.13).
+
+## Hạn chế
+
+Plugin chưa được dùng với agent trên một dự án thực tế nào. Phần lớn các tài liệu tham khảo vẫn là kiến thức chung, chưa đối chiếu hết với nguồn gốc. Hook chỉ là rào chắn chống sai sót vô ý, không phải ranh giới bảo mật.
