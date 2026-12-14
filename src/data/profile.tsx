@@ -51,16 +51,17 @@ export const profile: Profile = {
     { label: "X", href: "https://x.com/ninhhaidang", icon: "x" },
     { label: "Email", href: "mailto:ninhhaidangg@gmail.com", icon: "email" },
   ],
-  // Grouped: imagery and GIS platforms, then the Python analysis stack, then tooling.
+  // Grouped: cloud platforms, then desktop remote sensing and GIS software, then Python and Git.
   techStack: [
     { name: "Google Earth Engine", icon: "googleearthengine" },
+    { name: "openEO", icon: "openeo" },
+    { name: "ESA SNAP", icon: "esasnap" },
+    { name: "ENVI", icon: "envi" },
+    { name: "Metashape", icon: "metashape" },
     { name: "QGIS", icon: "qgis" },
-    { name: "GDAL", icon: "gdal" },
+    { name: "ArcGIS Pro", icon: "arcgis" },
+    { name: "RustGIS", icon: "rustgis" },
     { name: "Python", icon: "python" },
-    { name: "NumPy", icon: "numpy" },
-    { name: "scikit-learn", icon: "scikitlearn" },
-    { name: "Docker", icon: "docker" },
     { name: "Git", icon: "git" },
-    { name: "Claude Code", icon: "claude" },
   ],
 };
