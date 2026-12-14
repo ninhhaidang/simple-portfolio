@@ -57,6 +57,7 @@ export const profile: Profile = {
     { name: "openEO", icon: "openeo" },
     { name: "Python", icon: "python" },
     { name: "scikit-learn", icon: "scikitlearn" },
+    { name: "NumPy", icon: "numpy" },
     { name: "Git", icon: "git" },
     { name: "ESA SNAP", icon: "esasnap" },
     { name: "QGIS", icon: "qgis" },
