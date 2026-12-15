@@ -1,19 +1,22 @@
-AI agent làm việc rất nhanh, nên lỗi phương pháp trong nghiên cứu cũng đến nhanh: chọn chỉ số đánh giá sau khi đã thấy kết quả, coi một mức tăng nằm trong nhiễu là "cải thiện", để dữ liệu kiểm định rò sang tập huấn luyện, hay tự gõ số vào bảng kết quả. remote-sensing-skills là plugin cho Claude Code giúp ngăn những lỗi này bằng file và script thay vì lời nhắc. Plugin không xử lý ảnh; GDAL, SNAP, Earth Engine hay mã của người dùng vẫn làm phần đó. Plugin quản lý cách làm nghiên cứu viễn thám, từ tổng quan tài liệu, lập kế hoạch, chuẩn bị dữ liệu, chạy thí nghiệm, đánh giá đến viết bài.
+AI agent làm việc rất nhanh, nên lỗi phương pháp trong nghiên cứu cũng đến nhanh: chọn chỉ số đánh giá sau khi đã thấy kết quả, coi một mức tăng nằm trong nhiễu là "cải thiện", để dữ liệu kiểm định rò sang tập huấn luyện, hay tự gõ số vào bảng kết quả. remote-sensing-skills là bộ 17 [Agent Skills](https://agentskills.io) ngăn những lỗi này bằng file và script thay vì lời nhắc. Bộ skill viết theo chuẩn chung nên chạy được trong nhiều agent: Claude Code, Codex, Antigravity, Hermes Agent, OpenClaw, OpenBot... Nó không xử lý ảnh; GDAL, SNAP, Earth Engine hay mã của người dùng vẫn làm phần đó. Nó quản lý cách làm nghiên cứu viễn thám, từ tổng quan tài liệu, lập kế hoạch, chuẩn bị dữ liệu, chạy thí nghiệm, đánh giá đến viết bài.
 
 ## Cách làm
 
-- **17 skill:** 9 skill quy trình dẫn agent qua từng bước và 8 skill kiến thức, kèm 20 tài liệu tham khảo về cảm biến (SAR, đa phổ, siêu phổ, nhiệt, LiDAR, UAV, DEM...) và phương pháp.
-- **Chốt kế hoạch trước khi có kết quả:** kế hoạch và chỉ số đánh giá chính do người dùng khóa. Agent không tự mở khóa hay tự mở tập test được.
-- **Sổ thí nghiệm:** mỗi lần chạy có một lần chạy gốc và chỉ đổi một tham số. Kết quả được so với ngưỡng nhiễu đo từ các lần chạy lặp, rồi xếp vào một trong ba nhóm: tốt hơn, kém hơn, hoặc nằm trong nhiễu.
-- **3 hook:** trong đó một hook chặn agent sửa trực tiếp file chỉ số, sổ thí nghiệm và báo cáo, nên mọi con số đều được chép từ đầu ra của script.
-- **Đánh giá:** chia dữ liệu theo khối không gian hoặc thời gian; đánh giá độ chính xác bản đồ và ước lượng diện tích theo Olofsson et al. (2014); kiểm tra trích dẫn qua CrossRef.
+- **Nói việc cần làm, không cần nhớ lệnh:** người dùng nói bằng lời thường, theo thứ tự nào cũng được, agent tự chọn skill phù hợp. 9 skill quy trình dẫn agent qua từng bước; 8 skill kiến thức tự nạp khi cần, kèm 20 bộ tài liệu tham khảo về 10 loại dữ liệu (SAR, đa phổ, siêu phổ, nhiệt, LiDAR, UAV, DEM...) và 10 nhóm phương pháp.
+- **Thử trước, chốt sau:** các lần chạy trước khi có kế hoạch là chạy thăm dò, vẫn được ghi lại nhưng không bao giờ được dùng làm bằng chứng trong bài báo. Khóa kế hoạch và chỉ số đánh giá chính, sửa kế hoạch, hay mở tập test đều cần chính người dùng đồng ý; agent không tự làm được.
+- **Sổ thí nghiệm:** mỗi lần chạy có một lần chạy gốc và chỉ đổi một tham số. Kết quả được so với ngưỡng nhiễu đo từ ít nhất 3 lần chạy lặp, rồi xếp vào một trong ba nhóm: tốt hơn, kém hơn, hoặc nằm trong nhiễu.
+- **Số liệu chỉ đến từ script:** agent không tự gõ hay làm tròn số. File chỉ số của lần chạy đã xong được lưu mã băm để phát hiện chỉnh sửa về sau. Khi cài như plugin Claude Code, 3 hook còn chặn agent sửa trực tiếp file bằng chứng và tự ghi lại lời đồng ý của người dùng.
+- **Đánh giá:** chia dữ liệu theo khối không gian hoặc thời gian; đánh giá độ chính xác bản đồ và ước lượng diện tích theo Olofsson et al. (2014); chỉ trích dẫn nguồn đã thực sự mở, và kiểm tra từng nguồn qua CrossRef.
+- **Viết cho người đọc:** mỗi thư mục thí nghiệm có README nói đã đổi gì, vì sao và kết quả ra sao; báo cáo mở đầu bằng phần tóm tắt ngắn; tài liệu viết bằng ngôn ngữ của người dùng.
 
 ## Đầu ra và kiểm thử
 
-- Plugin mã nguồn mở theo giấy phép MIT, cài được qua marketplace của Claude Code, có README tiếng Anh và tiếng Việt.
-- Viết bằng Python, chỉ dùng thư viện chuẩn.
-- 38 test tự động; CI chạy trên 2 phiên bản Python (3.9 và 3.13).
+- Đã được dùng trên nhiều dự án viễn thám thực tế, cả trong Claude Code lẫn các agent khác.
+- Mã nguồn mở theo giấy phép MIT, phiên bản 0.8.0. Cài như plugin Claude Code (kèm hook) hoặc vào agent khác bằng skills CLI. README và hướng dẫn sử dụng có bản tiếng Anh và tiếng Việt.
+- Script viết bằng Python, chỉ dùng thư viện chuẩn.
+- 46 test tự động; CI chạy trên Python 3.9 và 3.13. Script đánh giá độ chính xác bản đồ cho ra đúng kết quả của ví dụ trong Olofsson et al. (2014).
+- Bộ eval chạy agent thật trên các tình huống mẫu và dùng một mô hình khác chấm kết quả. Eval đã giúp tìm và bớt những lần agent dừng lại hỏi không cần thiết.
 
 ## Hạn chế
 
-Plugin chưa được dùng với agent trên một dự án thực tế nào. Phần lớn các tài liệu tham khảo vẫn là kiến thức chung, chưa đối chiếu hết với nguồn gốc. Hook chỉ là rào chắn chống sai sót vô ý, không phải ranh giới bảo mật.
+Ngoài Claude Code không có hook, nên không gì chặn agent sửa trực tiếp file bằng chứng; script chỉ phát hiện được một phần chỉnh sửa sau khi đã xảy ra. Một số hành vi trong Claude Code vẫn chưa được xác nhận chắc chắn, như việc agent luôn chọn đúng skill từ lời nói thường. Các bộ tài liệu tham khảo phần lớn viết từ kiến thức chung: 105 trích dẫn đã được đối chiếu với CrossRef (102 khớp), nhưng việc này chỉ chứng minh tài liệu tồn tại, chưa chứng minh nội dung đúng như trích dẫn. Ngưỡng nhiễu là một quy ước chứ không phải kiểm định thống kê, và hook chỉ là rào chắn chống sai sót vô ý, không phải ranh giới bảo mật.

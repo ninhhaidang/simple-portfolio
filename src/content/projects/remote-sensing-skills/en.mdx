@@ -1,19 +1,22 @@
-AI agents work fast, so research mistakes arrive fast too: choosing the metric after seeing results, calling a gain inside the noise an "improvement", letting validation data leak into training, or typing a number straight into a results table. remote-sensing-skills is a Claude Code plugin that prevents these with files and scripts rather than reminders. It does not process imagery; GDAL, SNAP, Earth Engine or the user's own code still do that. Instead it manages how remote sensing research is done, from literature review and planning through data preparation, experiments and evaluation to writing.
+AI agents work fast, so research mistakes arrive fast too: choosing the metric after seeing results, calling a gain inside the noise an "improvement", letting validation data leak into training, or typing a number straight into a results table. remote-sensing-skills is a set of 17 [Agent Skills](https://agentskills.io) that prevents these with files and scripts rather than reminders. Because the skills follow the shared standard, they run in many agents: Claude Code, Codex, Antigravity, Hermes Agent, OpenClaw, OpenBot and others. They do not process imagery; GDAL, SNAP, Earth Engine or the user's own code still do that. Instead they manage how remote sensing research is done, from literature review and planning through data preparation, experiments and evaluation to writing.
 
 ## Approach
 
-- **17 skills:** 9 workflow skills that guide the agent step by step and 8 knowledge skills, backed by 20 reference packs on sensors (SAR, multispectral, hyperspectral, thermal, LiDAR, UAV, DEM...) and methods.
-- **Plan locked before results:** the plan and the primary metric are locked by the user. The agent cannot unlock them or open the test set on its own.
-- **Experiment ledger:** every run has a parent run and changes one parameter. Results are compared with a noise floor measured from repeated runs and labelled better, worse or within noise.
-- **3 hooks:** one of them blocks the agent from editing metrics files, the ledger and reports directly, so every number is copied from script output.
-- **Evaluation:** data splits by spatial or temporal block; map accuracy and area estimation following Olofsson et al. (2014); citations checked against CrossRef.
+- **Say what you want, no commands to remember:** the user asks in plain words, in any order, and the agent picks the right skill. 9 workflow skills guide the agent step by step; 8 knowledge skills load when needed, backed by 20 reference packs on 10 data types (SAR, multispectral, hyperspectral, thermal, LiDAR, UAV, DEM...) and 10 method families.
+- **Explore first, commit later:** runs made before a plan exists are probes. They are recorded but never count as evidence in the paper. Locking the plan and the primary metric, amending the plan, or opening the test set all need the user's own consent; the agent cannot do them itself.
+- **Experiment ledger:** every run has a parent run and changes one parameter. Results are compared with a noise floor measured from at least 3 repeated runs and labelled better, worse or within noise.
+- **Numbers come only from scripts:** the agent does not type or round numbers. A finished run's metrics file is hashed so later edits are caught. Installed as a Claude Code plugin, 3 hooks also block the agent from editing evidence files directly and record the user's consent themselves.
+- **Evaluation:** data splits by spatial or temporal block; map accuracy and area estimation following Olofsson et al. (2014); only sources actually opened are cited, each checked against CrossRef.
+- **Written for people:** every experiment folder has a README saying what changed, why and what came of it; the report opens with a short summary; documents are written in the user's language.
 
 ## Outputs and testing
 
-- Open source under the MIT license, installable through the Claude Code plugin marketplace, with READMEs in English and Vietnamese.
-- Written in Python using only the standard library.
-- 38 automated tests; CI runs them on 2 Python versions (3.9 and 3.13).
+- Used on many real remote sensing projects, in Claude Code and in other agents.
+- Open source under the MIT license, version 0.8.0. Installs as a Claude Code plugin (with the hooks) or into other agents through the skills CLI. The README and getting-started guide come in English and Vietnamese.
+- Scripts written in Python using only the standard library.
+- 46 automated tests; CI runs them on Python 3.9 and 3.13. The map accuracy script reproduces the worked example in Olofsson et al. (2014).
+- An eval suite runs a real agent on sample scenarios and has a separate model grade the results. The evals found, and cut, needless stops where the agent paused to ask.
 
 ## Limitations
 
-The plugin has not yet been used with an agent on a real project. Most reference packs are still general knowledge and have not all been checked against sources. The hook is a guard rail against accidents, not a security boundary.
+Outside Claude Code there are no hooks, so nothing stops the agent editing evidence files directly; the scripts catch only some edits, after the fact. Some Claude Code behaviours are still unconfirmed, such as whether the agent reliably picks the right skill from plain words. The reference packs are mostly written from general knowledge: 105 citations were checked against CrossRef (102 match), but that proves a work exists, not that it says what the pack claims. The noise floor is a convention rather than a significance test, and the hooks are a guard rail against accidents, not a security boundary.

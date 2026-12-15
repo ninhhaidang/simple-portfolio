@@ -69,11 +69,11 @@ export const projects: Project[] = [
     slug: "remote-sensing-skills",
     name: "remote-sensing-skills",
     summary: {
-      vi: "Plugin Claude Code buộc AI agent làm nghiên cứu viễn thám theo quy trình tái lập được.",
-      en: "A Claude Code plugin that holds AI agents to a reproducible workflow for remote sensing research.",
+      vi: "Bộ 17 Agent Skills giữ AI agent làm nghiên cứu viễn thám theo quy trình tái lập được, từ kế hoạch đến bài báo.",
+      en: "17 Agent Skills that hold AI agents to a reproducible remote sensing research workflow, from plan to paper.",
     },
     year: "2026",
-    tech: ["Python", "Claude Code"],
+    tech: ["Python", "Agent Skills", "Claude Code"],
     links: [{ label: "GitHub", href: "https://github.com/ninhhaidang/remote-sensing-skills" }],
   },
   {
