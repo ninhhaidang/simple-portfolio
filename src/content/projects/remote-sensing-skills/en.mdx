@@ -12,11 +12,11 @@ AI agents work fast, so research mistakes arrive fast too: choosing the metric a
 ## Outputs and testing
 
 - Used on many real remote sensing projects, in Claude Code and in other agents.
-- Open source under the MIT license, version 0.8.0. Installs as a Claude Code plugin (with the hooks) or into other agents through the skills CLI. The README and getting-started guide come in English and Vietnamese.
+- Open source under the MIT license, version 0.8.1. Installs as a Claude Code plugin (with the hooks) or into other agents through the skills CLI. The README and getting-started guide come in English and Vietnamese.
 - Scripts written in Python using only the standard library.
-- 46 automated tests; CI runs them on Python 3.9 and 3.13. The map accuracy script reproduces the worked example in Olofsson et al. (2014).
+- 50 automated tests; CI runs them on Python 3.9 and 3.13. The map accuracy script reproduces the worked example in Olofsson et al. (2014).
 - An eval suite runs a real agent on sample scenarios and has a separate model grade the results. The evals found, and cut, needless stops where the agent paused to ask.
 
 ## Limitations
 
-Outside Claude Code there are no hooks, so nothing stops the agent editing evidence files directly; the scripts catch only some edits, after the fact. Some Claude Code behaviours are still unconfirmed, such as whether the agent reliably picks the right skill from plain words. The reference packs are mostly written from general knowledge: 105 citations were checked against CrossRef (102 match), but that proves a work exists, not that it says what the pack claims. The noise floor is a convention rather than a significance test, and the hooks are a guard rail against accidents, not a security boundary.
+Outside Claude Code there are no hooks, so protection is weaker: the agent records the user's consent itself and no script can confirm the user really gave it, and nothing stops the agent editing evidence files directly; the scripts catch only some edits, after the fact. Some Claude Code behaviours are still unconfirmed, such as whether the agent reliably picks the right skill from plain words. The reference packs are mostly written from general knowledge: 105 citations were checked against CrossRef (102 match), but that proves a work exists, not that it says what the pack claims. The noise floor is a convention rather than a significance test, and the hooks are a guard rail against accidents, not a security boundary.

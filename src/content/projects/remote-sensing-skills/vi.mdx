@@ -12,11 +12,11 @@ AI agent làm việc rất nhanh, nên lỗi phương pháp trong nghiên cứu 
 ## Đầu ra và kiểm thử
 
 - Đã được dùng trên nhiều dự án viễn thám thực tế, cả trong Claude Code lẫn các agent khác.
-- Mã nguồn mở theo giấy phép MIT, phiên bản 0.8.0. Cài như plugin Claude Code (kèm hook) hoặc vào agent khác bằng skills CLI. README và hướng dẫn sử dụng có bản tiếng Anh và tiếng Việt.
+- Mã nguồn mở theo giấy phép MIT, phiên bản 0.8.1. Cài như plugin Claude Code (kèm hook) hoặc vào agent khác bằng skills CLI. README và hướng dẫn sử dụng có bản tiếng Anh và tiếng Việt.
 - Script viết bằng Python, chỉ dùng thư viện chuẩn.
-- 46 test tự động; CI chạy trên Python 3.9 và 3.13. Script đánh giá độ chính xác bản đồ cho ra đúng kết quả của ví dụ trong Olofsson et al. (2014).
+- 50 test tự động; CI chạy trên Python 3.9 và 3.13. Script đánh giá độ chính xác bản đồ cho ra đúng kết quả của ví dụ trong Olofsson et al. (2014).
 - Bộ eval chạy agent thật trên các tình huống mẫu và dùng một mô hình khác chấm kết quả. Eval đã giúp tìm và bớt những lần agent dừng lại hỏi không cần thiết.
 
 ## Hạn chế
 
-Ngoài Claude Code không có hook, nên không gì chặn agent sửa trực tiếp file bằng chứng; script chỉ phát hiện được một phần chỉnh sửa sau khi đã xảy ra. Một số hành vi trong Claude Code vẫn chưa được xác nhận chắc chắn, như việc agent luôn chọn đúng skill từ lời nói thường. Các bộ tài liệu tham khảo phần lớn viết từ kiến thức chung: 105 trích dẫn đã được đối chiếu với CrossRef (102 khớp), nhưng việc này chỉ chứng minh tài liệu tồn tại, chưa chứng minh nội dung đúng như trích dẫn. Ngưỡng nhiễu là một quy ước chứ không phải kiểm định thống kê, và hook chỉ là rào chắn chống sai sót vô ý, không phải ranh giới bảo mật.
+Ngoài Claude Code không có hook nên bảo vệ yếu hơn: agent tự ghi lại lời đồng ý của người dùng và script không kiểm chứng được đó có đúng là lời người dùng; cũng không gì chặn agent sửa trực tiếp file bằng chứng, script chỉ phát hiện được một phần chỉnh sửa sau khi đã xảy ra. Một số hành vi trong Claude Code vẫn chưa được xác nhận chắc chắn, như việc agent luôn chọn đúng skill từ lời nói thường. Các bộ tài liệu tham khảo phần lớn viết từ kiến thức chung: 105 trích dẫn đã được đối chiếu với CrossRef (102 khớp), nhưng việc này chỉ chứng minh tài liệu tồn tại, chưa chứng minh nội dung đúng như trích dẫn. Ngưỡng nhiễu là một quy ước chứ không phải kiểm định thống kê, và hook chỉ là rào chắn chống sai sót vô ý, không phải ranh giới bảo mật.
